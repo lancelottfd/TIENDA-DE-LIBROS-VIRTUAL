@@ -57,6 +57,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/libros/*/salida")
                         .hasAnyRole("ADMIN", "CLIENTE")
 
+                        // Reponer inventario (orden de reposición): solo ADMIN
+                        .requestMatchers(HttpMethod.POST, "/api/libros/reposicion")
+                        .hasRole("ADMIN")
+
                         // Resto de /api/libros (crear, modificar, eliminar): solo ADMIN
                         .requestMatchers("/api/libros/**").hasRole("ADMIN")
 
