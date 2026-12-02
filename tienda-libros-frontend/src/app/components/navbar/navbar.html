@@ -1,115 +1,30 @@
-<div class="tarjeta tarjeta-form">
-  <h2>{{ libroId() ? 'Editar publicación' : 'Registrar nueva publicación' }}</h2>
+<nav class="navbar">
+  <a routerLink="/libros" class="navbar-marca">📚 El Lector <small>Gestión de la tienda</small></a>
 
-  @if (cargando()) {
-    <p class="estado">Cargando libro...</p>
+  @if (auth.estaLogueado()) {
+    <div class="navbar-enlaces">
+      <a routerLink="/libros" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Catálogo</a>
+      @if (auth.esAdmin()) {
+        <a routerLink="/reposicion" routerLinkActive="active">Reponer inventario</a>
+        <a routerLink="/libros/nuevo" routerLinkActive="active">Nuevo libro</a>
+      }
+    </div>
+
+    <span class="navbar-espacio"></span>
+
+    <div class="navbar-derecha">
+      <span class="navbar-usuario" [title]="auth.username()">
+        <span class="avatar" aria-hidden="true">{{ inicial() }}</span>
+        <span class="navbar-nombre">{{ nombre() }}</span>
+        <span class="badge" [class.badge-admin]="auth.esAdmin()">{{ auth.sesion()?.rol }}</span>
+      </span>
+      <button type="button" class="btn btn-secundario btn-chico" (click)="auth.logout()">Cerrar sesión</button>
+    </div>
   } @else {
-  <form [formGroup]="libroForm" (ngSubmit)="onSubmit()" novalidate>
-    <div class="campo">
-      <label>¿Qué tipo de publicación es?</label>
-      <div class="selector-tipo" role="radiogroup" aria-label="Tipo de publicación">
-        @for (t of tipos; track t.valor) {
-          <button
-            type="button"
-            class="chip-tipo tipo-{{ t.valor }}"
-            [class.activo]="libroForm.controls.tipo.value === t.valor"
-            role="radio"
-            [attr.aria-checked]="libroForm.controls.tipo.value === t.valor"
-            (click)="libroForm.controls.tipo.setValue(t.valor)"
-          >
-            <span class="chip-icono" aria-hidden="true">{{ t.icono }}</span>{{ t.etiqueta }}
-          </button>
-        }
-      </div>
-      @if (libroForm.controls.tipo.invalid && libroForm.controls.tipo.touched) {
-        <div class="error-campo"><span>Elige el tipo de publicación.</span></div>
-      }
+    <span class="navbar-espacio"></span>
+    <div class="navbar-enlaces">
+      <a routerLink="/login" routerLinkActive="active">Iniciar Sesión</a>
+      <a routerLink="/register" routerLinkActive="active">Registrarse</a>
     </div>
-
-    <div class="campo">
-      <label for="titulo">Título</label>
-      <input id="titulo" type="text" formControlName="titulo"/>
-      @if (libroForm.controls.titulo.invalid && libroForm.controls.titulo.touched) {
-        <div class="error-campo">
-          @if (libroForm.controls.titulo.errors?.['required']) {
-            <span>El título es obligatorio.</span>
-          }
-          @if (libroForm.controls.titulo.errors?.['minlength']) {
-            <span>Debe tener al menos 2 caracteres.</span>
-          }
-        </div>
-      }
-    </div>
-
-    <div class="campo">
-      <label for="autor">Autor</label>
-      <input id="autor" type="text" formControlName="autor"/>
-      @if (libroForm.controls.autor.invalid && libroForm.controls.autor.touched) {
-        <div class="error-campo">
-          @if (libroForm.controls.autor.errors?.['required']) {
-            <span>El autor es obligatorio.</span>
-          }
-          @if (libroForm.controls.autor.errors?.['minlength']) {
-            <span>Debe tener al menos 3 caracteres.</span>
-          }
-        </div>
-      }
-    </div>
-
-    <div class="campo">
-      <label for="isbn">ISBN</label>
-      <input id="isbn" type="text" formControlName="isbn" placeholder="Ej: 978-8437604947"/>
-      @if (libroForm.controls.isbn.invalid && libroForm.controls.isbn.touched) {
-        <div class="error-campo">
-          @if (libroForm.controls.isbn.errors?.['required']) {
-            <span>El ISBN es obligatorio.</span>
-          }
-          @if (libroForm.controls.isbn.errors?.['pattern']) {
-            <span>Ingresa un ISBN válido (10 a 17 dígitos o guiones).</span>
-          }
-        </div>
-      }
-    </div>
-
-    <div class="campo">
-      <label for="precio">Precio (S/)</label>
-      <input id="precio" type="number" formControlName="precio" step="0.01"/>
-      @if (libroForm.controls.precio.invalid && libroForm.controls.precio.touched) {
-        <div class="error-campo">
-          @if (libroForm.controls.precio.errors?.['required']) {
-            <span>El precio es obligatorio.</span>
-          }
-          @if (libroForm.controls.precio.errors?.['min']) {
-            <span>El precio debe ser mayor a 0.</span>
-          }
-        </div>
-      }
-    </div>
-
-    <div class="campo">
-      <label for="stock">Stock</label>
-      <input id="stock" type="number" formControlName="stock"/>
-      @if (libroForm.controls.stock.invalid && libroForm.controls.stock.touched) {
-        <div class="error-campo">
-          @if (libroForm.controls.stock.errors?.['required']) {
-            <span>El stock es obligatorio.</span>
-          }
-          @if (libroForm.controls.stock.errors?.['min']) {
-            <span>Ingresa una cantidad entera válida (0 o mayor).</span>
-          }
-          @if (libroForm.controls.stock.errors?.['pattern']) {
-            <span>Ingresa una cantidad entera válida (0 o mayor).</span>
-          }
-        </div>
-      }
-    </div>
-
-    <div class="acciones">
-      <button type="submit" class="btn" [disabled]="guardando()">
-        {{ guardando() ? 'Guardando...' : 'Guardar' }}
-      </button>
-      <a routerLink="/libros" class="btn btn-secundario">Cancelar</a>
-    </div>
-  </form>
   }
-</div>
+</nav>
