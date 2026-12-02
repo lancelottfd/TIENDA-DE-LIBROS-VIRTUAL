@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { API_URL } from '../config';
-import { Libro, MovimientoInventario } from '../models/libro.model';
+import { ItemReposicion, Libro, MovimientoInventario } from '../models/libro.model';
 
 /** Cliente de la API REST /api/libros (Spring Boot). */
 @Injectable({ providedIn: 'root' })
@@ -32,5 +32,10 @@ export class LibroService {
   registrarSalida(id: number, cantidad: number) {
     const params = new HttpParams().set('cantidad', cantidad);
     return this.http.post<MovimientoInventario>(`${this.url}/${id}/salida`, null, { params });
+  }
+
+  /** Orden de reposición (solo ADMIN): suma stock a varios libros en una sola operación. */
+  reponerInventario(items: ItemReposicion[]) {
+    return this.http.post<MovimientoInventario[]>(`${this.url}/reposicion`, { items });
   }
 }
