@@ -1,5 +1,5 @@
-/* Yo/* ============================================================
-   Estilos globales de Tienda de Libros
+/* ============================================================
+   Estilos globales de El Lector · Gestión de la tienda
    (las clases usadas en los templates están definidas aquí)
    ============================================================ */
 
@@ -387,4 +387,785 @@ code {
   line-height: 1;
   cursor: pointer;
   color: var(--color-texto-suave);
-}u can add global styles to this file, and also import other style files */
+}
+
+/* ============================================================
+   Mejoras visuales: navbar, login/registro, reposición
+   ============================================================ */
+
+body {
+  background: linear-gradient(180deg, #eef3f9 0%, #f6f8fb 320px);
+  min-height: 100vh;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(90deg, #1f4a73 0%, #2f5d8a 60%, #3b73a8 100%);
+  box-shadow: 0 2px 10px rgba(15, 35, 60, 0.25);
+  padding: 0.65rem 1.5rem;
+}
+
+a.navbar-marca {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.01em;
+  padding: 0.25rem 0.25rem;
+}
+
+.navbar-enlaces {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.navbar-enlaces a {
+  font-weight: 500;
+  padding: 0.4rem 0.8rem;
+}
+
+/* Usuario + Cerrar sesión: siempre pegados, en la esquina derecha */
+.navbar-derecha {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: auto;
+}
+
+.navbar-usuario {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0.7rem 0.2rem 0.25rem;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+}
+
+.navbar-nombre {
+  font-weight: 600;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-primario);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.navbar .btn-secundario {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.navbar .btn-secundario:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- Tarjetas / botones / campos (pulido general) ---------- */
+.tarjeta {
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(31, 74, 115, 0.08);
+}
+
+.btn {
+  border-radius: 8px;
+  transition: background 0.15s, transform 0.05s, box-shadow 0.15s;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-grande {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  width: 100%;
+  margin-top: 0.5rem;
+  box-shadow: 0 4px 12px rgba(47, 93, 138, 0.35);
+}
+
+.alerta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.alerta-icono {
+  font-size: 1.1rem;
+}
+
+.tabla-scroll {
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(31, 74, 115, 0.07);
+}
+
+.tabla tfoot td {
+  font-weight: 700;
+  background: #f4f7fb;
+  border-bottom: 0;
+}
+
+.subtitulo-pagina {
+  margin: 0.15rem 0 0;
+  color: var(--color-texto-suave);
+}
+
+/* ---------- Login / Registro ---------- */
+.auth-pagina {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 140px);
+  padding: 1rem 0;
+}
+
+.auth-tarjeta {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  width: 100%;
+  max-width: 880px;
+  background: var(--color-superficie);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(31, 74, 115, 0.22);
+}
+
+.auth-lateral {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem 2rem;
+  color: #fff;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.18), transparent 45%),
+    linear-gradient(160deg, #1f4a73 0%, #2f5d8a 55%, #4a86c0 100%);
+}
+
+.auth-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1rem;
+  font-size: 2rem;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+}
+
+.auth-lateral h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.auth-lateral p {
+  margin: 0 0 1.25rem;
+  color: #dbe7f3;
+}
+
+.auth-beneficios {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.auth-beneficios li {
+  position: relative;
+  padding-left: 1.7rem;
+  font-size: 0.95rem;
+}
+
+.auth-beneficios li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.2rem;
+  height: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1f4a73;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.auth-formulario {
+  padding: 2.5rem 2.25rem;
+}
+
+.auth-formulario h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.auth-subtitulo {
+  margin: 0.25rem 0 1.5rem;
+  color: var(--color-texto-suave);
+}
+
+.campo-icono {
+  position: relative;
+}
+
+.campo-icono .icono {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.95rem;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.campo-icono input {
+  padding-left: 2.3rem;
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+  background: #f8fafc;
+}
+
+.campo-icono input:focus {
+  background: #fff;
+}
+
+.campo-icono .ver-password {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--color-primario);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.25rem 0.4rem;
+}
+
+.campo-icono input#password {
+  padding-right: 4rem;
+}
+
+.error-campo span::before {
+  content: '⚠ ';
+}
+
+@media (max-width: 720px) {
+  .auth-tarjeta {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-lateral {
+    padding: 1.5rem;
+  }
+
+  .auth-beneficios {
+    display: none;
+  }
+
+  .navbar-derecha {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+  }
+}
+
+/* ---------- Reposición de inventario (orden) ---------- */
+.orden,
+.orden-comprobante {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.orden-cabecera {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  background: #f1f5fa;
+  border: 1px dashed #b9c7d8;
+  border-radius: 10px;
+}
+
+.orden-cabecera > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.orden-etiqueta {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-texto-suave);
+}
+
+.input-simple {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+}
+
+.input-simple:focus {
+  outline: 2px solid #9bbbe0;
+  border-color: var(--color-primario);
+}
+
+.orden-agregar {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.campo-agregar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 130px;
+}
+
+.campo-agregar-libro {
+  flex: 1;
+  min-width: 260px;
+  width: auto;
+}
+
+.campo-agregar label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.orden-sugerencia {
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  background: #fff7e0;
+  border: 1px solid #f0d98a;
+  border-radius: 8px;
+  color: #6b4b00;
+  font-size: 0.9rem;
+}
+
+.enlace-boton {
+  border: 0;
+  background: transparent;
+  color: var(--color-primario);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+.orden-vacia {
+  padding: 1.5rem 0;
+  border: 2px dashed var(--color-borde);
+  border-radius: 10px;
+}
+
+.input-invalido {
+  border-color: var(--color-error);
+  background: #fdecea;
+}
+
+.orden-acciones {
+  justify-content: flex-end;
+}
+
+.orden-comprobante {
+  border-top: 5px solid var(--color-exito);
+}
+
+.orden-sello {
+  align-self: flex-start;
+  padding: 0.3rem 0.9rem;
+  background: #e3f4ea;
+  color: var(--color-exito);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+/* ============================================================
+   El Lector: paleta con más color y movimiento suave
+   ============================================================ */
+
+:root {
+  --color-primario: #4f46e5;
+  --color-primario-oscuro: #3730a3;
+  --color-acento: #14b8a6;
+  --color-acento-2: #f97316;
+  --color-acento-3: #ec4899;
+  --color-borde: #dcd9f0;
+  --color-texto-suave: #5b6078;
+  --degradado: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #ec4899 120%);
+}
+
+body {
+  background:
+    radial-gradient(900px 420px at 8% -5%, rgba(124, 58, 237, 0.14), transparent 60%),
+    radial-gradient(800px 380px at 95% 0%, rgba(20, 184, 166, 0.14), transparent 60%),
+    radial-gradient(700px 400px at 50% 110%, rgba(249, 115, 22, 0.1), transparent 60%),
+    #f6f5fc;
+  background-attachment: fixed;
+}
+
+a {
+  color: var(--color-primario);
+}
+
+h2 {
+  color: #2b2766;
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes fluir {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(6deg); }
+}
+
+@keyframes latido {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(79, 70, 229, 0); }
+}
+
+.contenedor > * {
+  animation: aparecer 0.35s ease both;
+}
+
+/* ---------- Navbar con degradado que se mueve despacio ---------- */
+.navbar {
+  background: linear-gradient(110deg, #3730a3, #5b3fd1, #7c3aed, #c026d3, #7c3aed, #4f46e5);
+  background-size: 300% 300%;
+  animation: fluir 18s ease infinite;
+  box-shadow: 0 4px 18px rgba(55, 48, 163, 0.35);
+}
+
+a.navbar-marca {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+a.navbar-marca small {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e9d8ff;
+}
+
+.navbar-enlaces a {
+  border-radius: 999px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.navbar-enlaces a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.navbar-enlaces a.active {
+  background: #fff;
+  color: var(--color-primario-oscuro);
+  font-weight: 700;
+}
+
+.avatar {
+  background: linear-gradient(135deg, #fde68a, #fb923c);
+  color: #5b2100;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  background: var(--degradado);
+  background-size: 140% 140%;
+  border: 0;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(79, 70, 229, 0.3);
+}
+
+.btn:hover:not(:disabled) {
+  background-position: 100% 50%;
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-secundario {
+  background: #fff;
+  color: var(--color-primario);
+  border: 1px solid #c7c3ee;
+  box-shadow: none;
+}
+
+.btn-secundario:hover:not(:disabled) {
+  background: #eeedff;
+  box-shadow: none;
+}
+
+.btn-peligro {
+  background: linear-gradient(135deg, #ef4444, #be123c);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(190, 18, 60, 0.28);
+}
+
+.navbar .btn-secundario {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.navbar .btn-secundario:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* ---------- Tarjetas y tablas ---------- */
+.tarjeta {
+  border: 1px solid #e6e3fa;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tarjeta:hover {
+  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.14);
+}
+
+.tabla thead th {
+  background: linear-gradient(90deg, #ece9ff, #f3e8ff);
+  color: #3b3680;
+}
+
+.tabla tbody tr {
+  transition: background 0.15s, box-shadow 0.15s;
+}
+
+.tabla tbody tr:hover {
+  background: #f5f3ff;
+  box-shadow: inset 4px 0 0 var(--color-primario);
+}
+
+input:focus,
+select:focus,
+.buscador:focus {
+  outline: 2px solid #b4aef5;
+  border-color: var(--color-primario);
+}
+
+.filtro-tipo {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.stock-bajo {
+  display: inline-block;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  background: #ffe4e6;
+  color: #be123c;
+  font-weight: 700;
+  animation: latido 2.2s ease infinite;
+}
+
+/* ---------- Tipos de publicación: libro, revista, cómic, manga... ---------- */
+.tipo-badge {
+  display: inline-block;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.tipo-badge.tipo-REVISTA { background: #fce7f3; color: #9d174d; }
+.tipo-badge.tipo-COMIC { background: #ffedd5; color: #9a3412; }
+.tipo-badge.tipo-MANGA { background: #f3e8ff; color: #6b21a8; }
+.tipo-badge.tipo-NOVELA_GRAFICA { background: #ccfbf1; color: #0f766e; }
+.tipo-badge.tipo-PERIODICO { background: #e2e8f0; color: #334155; }
+.tipo-badge.tipo-OTRO { background: #fef9c3; color: #854d0e; }
+
+.selector-tipo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip-tipo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.95rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: #e0e7ff;
+  color: #3730a3;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+.chip-tipo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(55, 48, 163, 0.2);
+}
+
+.chip-tipo.activo {
+  border-color: currentColor;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+  transform: scale(1.04);
+}
+
+.chip-tipo.tipo-REVISTA { background: #fce7f3; color: #9d174d; }
+.chip-tipo.tipo-COMIC { background: #ffedd5; color: #9a3412; }
+.chip-tipo.tipo-MANGA { background: #f3e8ff; color: #6b21a8; }
+.chip-tipo.tipo-NOVELA_GRAFICA { background: #ccfbf1; color: #0f766e; }
+.chip-tipo.tipo-PERIODICO { background: #e2e8f0; color: #334155; }
+.chip-tipo.tipo-OTRO { background: #fef9c3; color: #854d0e; }
+
+.chip-icono {
+  font-size: 1.15rem;
+}
+
+/* ---------- Login / Registro con color y movimiento ---------- */
+.auth-tarjeta {
+  box-shadow: 0 24px 60px rgba(79, 70, 229, 0.28);
+  animation: aparecer 0.5s ease both;
+}
+
+.auth-lateral {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(150deg, #3730a3, #6d28d9, #c026d3, #f97316);
+  background-size: 250% 250%;
+  animation: fluir 14s ease infinite;
+}
+
+.auth-lateral::before,
+.auth-lateral::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  animation: flotar 7s ease-in-out infinite;
+}
+
+.auth-lateral::before {
+  width: 170px;
+  height: 170px;
+  right: -50px;
+  top: -40px;
+}
+
+.auth-lateral::after {
+  width: 110px;
+  height: 110px;
+  left: -30px;
+  bottom: 30px;
+  animation-delay: -3s;
+}
+
+.auth-lateral > * {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-lateral h1 {
+  font-size: 2.1rem;
+  margin-bottom: 0.1rem;
+}
+
+.auth-etiqueta {
+  align-self: flex-start;
+  margin-bottom: 1rem;
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.auth-logo {
+  animation: flotar 5s ease-in-out infinite;
+}
+
+.auth-beneficios li::before {
+  color: #6d28d9;
+}
+
+.auth-formulario h2 {
+  color: #2b2766;
+}
+
+.btn-grande {
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.4);
+}
+
+/* ---------- Reposición ---------- */
+.orden-cabecera {
+  background: linear-gradient(120deg, #eef2ff, #fdf2f8);
+  border-color: #c7c3ee;
+}
+
+.orden-comprobante {
+  border-top-color: var(--color-acento);
+}
+
+.orden-sello {
+  background: #ccfbf1;
+  color: #0f766e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
