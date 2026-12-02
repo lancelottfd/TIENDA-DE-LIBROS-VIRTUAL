@@ -1,5 +1,5 @@
 <div class="encabezado-pagina">
-  <h2>Catálogo de libros</h2>
+  <h2>Catálogo</h2>
   <div class="acciones">
     <input
       type="search"
@@ -8,14 +8,25 @@
       [value]="busqueda()"
       (input)="busqueda.set($any($event.target).value)"
     />
+    <select
+      class="filtro-tipo"
+      aria-label="Filtrar por tipo"
+      [value]="tipoFiltro()"
+      (change)="tipoFiltro.set($any($event.target).value)"
+    >
+      <option value="">Todos los tipos</option>
+      @for (t of tipos; track t.valor) {
+        <option [value]="t.valor" [selected]="t.valor === tipoFiltro()">{{ t.icono }} {{ t.etiqueta }}</option>
+      }
+    </select>
     @if (auth.esAdmin()) {
-      <a routerLink="/libros/nuevo" class="btn">+ Nuevo libro</a>
+      <a routerLink="/libros/nuevo" class="btn">+ Nueva publicación</a>
     }
   </div>
 </div>
 
 @if (cargando()) {
-  <p class="estado">Cargando libros...</p>
+  <p class="estado">Cargando catálogo...</p>
 } @else if (errorCarga()) {
   <div class="alerta alerta-error">
     No se pudo cargar el catálogo.
@@ -24,9 +35,9 @@
 } @else if (librosFiltrados().length === 0) {
   <p class="estado">
     @if (libros().length === 0) {
-      Aún no hay libros registrados.
+      Aún no hay publicaciones registradas.
     } @else {
-      Ningún libro coincide con la búsqueda.
+      Nada coincide con la búsqueda o el filtro.
     }
   </p>
 } @else {
@@ -35,6 +46,7 @@
       <thead>
         <tr>
           <th>ID</th>
+          <th>Tipo</th>
           <th>Título</th>
           <th>Autor</th>
           <th>ISBN</th>
@@ -50,6 +62,7 @@
         @for (libro of librosFiltrados(); track libro.id) {
           <tr>
             <td>{{ libro.id }}</td>
+            <td><span class="tipo-badge tipo-{{ libro.tipo ?? 'LIBRO' }}">{{ etiquetaTipo(libro.tipo) }}</span></td>
             <td>{{ libro.titulo }}</td>
             <td>{{ libro.autor }}</td>
             <td>{{ libro.isbn ?? '—' }}</td>
