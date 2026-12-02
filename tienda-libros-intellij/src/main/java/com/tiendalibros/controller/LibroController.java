@@ -1,5 +1,6 @@
 package com.tiendalibros.controller;
 
+import com.tiendalibros.dto.ReposicionRequest;
 import com.tiendalibros.model.MovimientoInventario;
 import com.tiendalibros.model.Libro;
 import com.tiendalibros.service.LibroService;
@@ -78,5 +79,15 @@ public class LibroController {
         return ResponseEntity.status(201).body(movimiento);
     }
 
+    /** Orden de reposición de inventario (solo ADMIN: lo exige SecurityConfig). */
+    @PostMapping("/reposicion")
+    public ResponseEntity<List<MovimientoInventario>> reponerInventario(
+            @Valid @RequestBody ReposicionRequest request) {
+
+        List<MovimientoInventario> movimientos =
+                service.registrarReposicion(request.items());
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(movimientos);
+    }
 
 }
