@@ -3,6 +3,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Auth } from '../../services/auth';
 import { describirError } from '../../utils/http-error';
+import { correoGmailValidator } from '../../utils/validators';
 
 @Component({
   selector: 'app-login',
@@ -19,9 +20,10 @@ export class Login {
 
   enviando = signal(false);
   errorServidor = signal<string | null>(null);
+  verPassword = signal(false);
 
   loginForm = this.fb.nonNullable.group({
-    username: ['', [Validators.required, Validators.minLength(4)]],
+    username: ['', [Validators.required, correoGmailValidator]],
     password: ['', [Validators.required, Validators.minLength(6)]],
   });
 
