@@ -1,6 +1,6 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Libro } from '../../models/libro.model';
+import { etiquetaTipo, Libro, TIPOS_PUBLICACION } from '../../models/libro.model';
 import { Auth } from '../../services/auth';
 import { LibroService } from '../../services/libro';
 import { Notificacion } from '../../services/notificacion';
@@ -17,18 +17,24 @@ export class LibrosLista implements OnInit {
   private notificacion = inject(Notificacion);
   auth = inject(Auth);
 
+  tipos = TIPOS_PUBLICACION;
+  etiquetaTipo = etiquetaTipo;
+
   libros = signal<Libro[]>([]);
   cargando = signal(true);
   errorCarga = signal(false);
   procesandoId = signal<number | null>(null);
   busqueda = signal('');
+  tipoFiltro = signal('');
   cantidades = signal<Record<number, number>>({});
 
   librosFiltrados = computed(() => {
     const q = this.busqueda().trim().toLowerCase();
-    if (!q) return this.libros();
-    return this.libros().filter((l) =>
-      [l.titulo, l.autor, l.isbn ?? ''].some((v) => v.toLowerCase().includes(q)),
+    const tipo = this.tipoFiltro();
+    return this.libros().filter(
+      (l) =>
+        (!tipo || (l.tipo ?? 'LIBRO') === tipo) &&
+        (!q || [l.titulo, l.autor, l.isbn ?? ''].some((v) => v.toLowerCase().includes(q))),
     );
   });
 
