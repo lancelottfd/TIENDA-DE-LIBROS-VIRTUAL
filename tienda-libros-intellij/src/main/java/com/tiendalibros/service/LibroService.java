@@ -1,6 +1,7 @@
 
 package com.tiendalibros.service;
 
+import com.tiendalibros.dto.ItemReposicion;
 import com.tiendalibros.exception.ConflictoException;
 import com.tiendalibros.model.Libro;
 import com.tiendalibros.repository.LibroRepository;
@@ -59,6 +60,7 @@ public class LibroService {
         libro.setPrecio(datos.getPrecio());
         libro.setStock(datos.getStock());
         libro.setCategoriaId(datos.getCategoriaId());
+        libro.setTipo(datos.getTipo());
 
         return repository.save(libro);
     }
@@ -100,5 +102,37 @@ public class LibroService {
                         libro, cantidad, "SALIDA");
 
         return movimientoRepository.save(movimiento);
+    }
+
+    /**
+     * Orden de reposición: suma stock a varios libros en una sola transacción.
+     * Si una línea falla (libro inexistente, cantidad inválida) no se aplica ninguna.
+     */
+    @Transactional
+    public List<MovimientoInventario> registrarReposicion(List<ItemReposicion> items) {
+
+        if (items == null || items.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "La orden debe tener al menos un libro");
+        }
+
+        List<MovimientoInventario> movimientos = new java.util.ArrayList<>();
+
+        for (ItemReposicion item : items) {
+            if (item.cantidad() == null || item.cantidad() <= 0) {
+                throw new IllegalArgumentException(
+                        "La cantidad debe ser mayor a cero");
+            }
+
+            Libro libro = obtenerPorId(item.libroId());
+            int stockActual = libro.getStock() == null ? 0 : libro.getStock();
+            libro.setStock(stockActual + item.cantidad());
+            repository.save(libro);
+
+            movimientos.add(movimientoRepository.save(
+                    new MovimientoInventario(libro, item.cantidad(), "ENTRADA")));
+        }
+
+        return movimientos;
     }
 }
