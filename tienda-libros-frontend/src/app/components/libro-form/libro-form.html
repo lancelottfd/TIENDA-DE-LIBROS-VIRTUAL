@@ -1,10 +1,31 @@
 <div class="tarjeta tarjeta-form">
-  <h2>{{ libroId() ? 'Editar Libro' : 'Registrar Nuevo Libro' }}</h2>
+  <h2>{{ libroId() ? 'Editar publicación' : 'Registrar nueva publicación' }}</h2>
 
   @if (cargando()) {
     <p class="estado">Cargando libro...</p>
   } @else {
   <form [formGroup]="libroForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="campo">
+      <label>¿Qué tipo de publicación es?</label>
+      <div class="selector-tipo" role="radiogroup" aria-label="Tipo de publicación">
+        @for (t of tipos; track t.valor) {
+          <button
+            type="button"
+            class="chip-tipo tipo-{{ t.valor }}"
+            [class.activo]="libroForm.controls.tipo.value === t.valor"
+            role="radio"
+            [attr.aria-checked]="libroForm.controls.tipo.value === t.valor"
+            (click)="libroForm.controls.tipo.setValue(t.valor)"
+          >
+            <span class="chip-icono" aria-hidden="true">{{ t.icono }}</span>{{ t.etiqueta }}
+          </button>
+        }
+      </div>
+      @if (libroForm.controls.tipo.invalid && libroForm.controls.tipo.touched) {
+        <div class="error-campo"><span>Elige el tipo de publicación.</span></div>
+      }
+    </div>
+
     <div class="campo">
       <label for="titulo">Título</label>
       <input id="titulo" type="text" formControlName="titulo"/>
@@ -85,7 +106,7 @@
 
     <div class="acciones">
       <button type="submit" class="btn" [disabled]="guardando()">
-        {{ guardando() ? 'Guardando...' : 'Guardar Libro' }}
+        {{ guardando() ? 'Guardando...' : 'Guardar' }}
       </button>
       <a routerLink="/libros" class="btn btn-secundario">Cancelar</a>
     </div>
