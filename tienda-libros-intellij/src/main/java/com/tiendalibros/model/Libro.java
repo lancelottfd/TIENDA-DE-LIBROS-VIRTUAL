@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 
 @Entity
@@ -32,6 +33,12 @@ public class Libro {
     @NotNull(message = "El stock es obligatorio")
     @Min(value = 0, message = "El stock no puede ser negativo")
     private Integer stock;
+
+    /** Tipo de publicación: LIBRO, REVISTA, COMIC, MANGA, NOVELA_GRAFICA, PERIODICO u OTRO. */
+    @Pattern(regexp = "LIBRO|REVISTA|COMIC|MANGA|NOVELA_GRAFICA|PERIODICO|OTRO",
+            message = "El tipo debe ser LIBRO, REVISTA, COMIC, MANGA, NOVELA_GRAFICA, PERIODICO u OTRO")
+    @Column(length = 30)
+    private String tipo = "LIBRO";
 
     @Column(name = "categoria_id")
     private Long categoriaId;
@@ -66,6 +73,10 @@ public class Libro {
 
     public Integer getStock() { return stock; }
     public void setStock(Integer stock) { this.stock = stock; }
+
+    /** Los registros antiguos (sin tipo) se muestran como LIBRO. */
+    public String getTipo() { return tipo == null ? "LIBRO" : tipo; }
+    public void setTipo(String tipo) { this.tipo = tipo; }
 
     public Long getCategoriaId() { return categoriaId; }
     public void setCategoriaId(Long categoriaId) {
