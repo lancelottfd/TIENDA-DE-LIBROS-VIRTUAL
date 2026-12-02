@@ -11,8 +11,8 @@ import org.springframework.stereotype.Component;
  * Crea los usuarios de prueba (uno por rol) si todavía no existen.
  * Las contraseñas se guardan con BCrypt.
  *
- *   admin   / admin123    -> ROLE ADMIN
- *   cliente / cliente123  -> ROLE CLIENTE
+ *   admin@gmail.com   / admin123    -> ROLE ADMIN
+ *   cliente@gmail.com / cliente123  -> ROLE CLIENTE
  */
 @Component
 public class DataInitializer implements CommandLineRunner {
@@ -28,8 +28,8 @@ public class DataInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        crearSiNoExiste("admin", "admin123", Rol.ADMIN);
-        crearSiNoExiste("cliente", "cliente123", Rol.CLIENTE);
+        crearSiNoExiste("admin@gmail.com", "admin123", Rol.ADMIN);
+        crearSiNoExiste("cliente@gmail.com", "cliente123", Rol.CLIENTE);
     }
 
     private void crearSiNoExiste(String username, String passwordPlano, Rol rol) {
