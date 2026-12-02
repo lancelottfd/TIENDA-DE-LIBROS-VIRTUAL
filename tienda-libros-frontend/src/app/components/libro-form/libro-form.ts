@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { Libro } from '../../models/libro.model';
+import { Libro, TIPOS_PUBLICACION } from '../../models/libro.model';
 import { LibroService } from '../../services/libro';
 import { Notificacion } from '../../services/notificacion';
 
@@ -19,6 +19,8 @@ export class LibroForm implements OnInit {
   private libroService = inject(LibroService);
   private notificacion = inject(Notificacion);
 
+  tipos = TIPOS_PUBLICACION;
+
   libroId = signal<number | null>(null);
   cargando = signal(false);
   guardando = signal(false);
@@ -27,6 +29,7 @@ export class LibroForm implements OnInit {
   private categoriaId: number | null = null;
 
   libroForm = this.fb.group({
+    tipo: ['LIBRO', [Validators.required]],
     titulo: ['', [Validators.required, Validators.minLength(2)]],
     autor: ['', [Validators.required, Validators.minLength(3)]],
     isbn: ['', [Validators.required, Validators.pattern(/^[0-9-]{10,17}$/)]],
@@ -49,6 +52,7 @@ export class LibroForm implements OnInit {
       next: (libro) => {
         this.categoriaId = libro.categoriaId ?? null;
         this.libroForm.patchValue({
+          tipo: libro.tipo ?? 'LIBRO',
           titulo: libro.titulo,
           autor: libro.autor,
           isbn: libro.isbn ?? '',
@@ -69,6 +73,7 @@ export class LibroForm implements OnInit {
 
     const v = this.libroForm.getRawValue();
     const libro: Libro = {
+      tipo: v.tipo!,
       titulo: v.titulo!.trim(),
       autor: v.autor!.trim(),
       isbn: v.isbn!.trim(),
