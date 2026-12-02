@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../../services/auth';
 import { Notificacion } from '../../services/notificacion';
 import { describirError } from '../../utils/http-error';
+import { correoGmailValidator } from '../../utils/validators';
 
 @Component({
   selector: 'app-register',
@@ -20,8 +21,9 @@ export class Register {
 
   enviando = signal(false);
   errorServidor = signal<string | null>(null);
+  verPassword = signal(false);
   registerForm = this.fb.nonNullable.group({
-    username: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50)]],
+    username: ['', [Validators.required, correoGmailValidator, Validators.maxLength(50)]],
     password: ['', [Validators.required, Validators.minLength(6)]],
   });
 
